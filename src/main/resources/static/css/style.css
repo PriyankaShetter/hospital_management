@@ -1,0 +1,120 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #123b70, #1976b9);
+    padding: 18px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.navbar-brand {
+    font-size: 24px;
+}
+
+.welcome-section {
+    padding: 25px 0;
+}
+
+.welcome-section h1 {
+    color: #38bdf8;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    color: #cbd5e1;
+    font-size: 17px;
+}
+
+.dashboard-card {
+    background: #263449;
+    color: #e2e8f0;
+    padding: 35px 25px;
+    border-radius: 14px;
+    text-align: center;
+    min-height: 220px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-card h4 {
+    color: #38bdf8;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: #cbd5e1;
+    margin-bottom: 22px;
+}
+
+.btn-primary {
+    background: #1976b9;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 7px;
+}
+
+.btn-primary:hover {
+    background: #123b70;
+}
+
+/* Dark theme for cards on all pages */
+.card {
+    background: #263449;
+    color: #e2e8f0;
+    border: 1px solid #3b4b63 !important;
+}
+
+.card h2,
+.card h5 {
+    color: #f1f5f9;
+}
+
+/* Patient records table */
+.table {
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+.table > :not(caption) > * > * {
+    background-color: #263449;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+.table-hover > tbody > tr:hover > * {
+    background-color: #3b4b63;
+    color: #ffffff;
+}
+
+.table-primary th {
+    background-color: #1976b9 !important;
+    color: #ffffff !important;
+}
+
+footer {
+    color: #cbd5e1;
+    padding: 20px 0;
+    font-size: 14px;
+}

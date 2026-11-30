@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePlus Hospital | Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .stats-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            border-left: 5px solid #2878c8;
+            height: 100%;
+        }
+
+        .stats-card h2 {
+            color: #2878c8;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .stats-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .dashboard-card {
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+        }
+
+        .dashboard-card h4 {
+            margin-bottom: 15px;
+        }
+
+        .section-heading {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-date {
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">CarePlus Hospital</a>
+        <span class="text-white">Hospital Management System</span>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <div class="welcome-section text-center mb-5">
+        <h1>Hospital Management Dashboard</h1>
+        <p>Manage patients and hospital records efficiently.</p>
+        <p class="dashboard-date" id="currentDate"></p>
+    </div>
+
+    <!-- Automatic Dashboard Statistics -->
+    <h4 class="section-heading">Hospital Overview</h4>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <h2 id="totalPatients">0</h2>
+                <p>Total Patients</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <h2 id="todayAdmissions">0</h2>
+                <p>Today's Admissions</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <h2 id="totalDoctors">0</h2>
+                <p>Assigned Doctors</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <h2 id="totalAilments">0</h2>
+                <p>Different Ailments</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Main Features -->
+    <h4 class="section-heading">Quick Actions</h4>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h4>Register Patient</h4>
+                <p>Add new patient information.</p>
+                <a href="add-patient.html" class="btn btn-primary">
+                    Add Patient
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h4>View Patients</h4>
+                <p>View and manage registered patients.</p>
+                <a href="patients.html" class="btn btn-primary">
+                    View Patients
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h4>Patient Reports</h4>
+                <p>View patient reports and records.</p>
+                <a href="reports.html" class="btn btn-primary">
+                    View Reports
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="text-center mt-5">
+        <p>© 2026 CarePlus Hospital Management System</p>
+    </footer>
+
+</div>
+
+<script>
+    // Display current date
+    document.getElementById("currentDate").textContent =
+        "Today: " + new Date().toLocaleDateString();
+
+    // Load dashboard statistics automatically
+    async function loadDashboard() {
+
+        try {
+            const response = await fetch("/api/v1/patients");
+
+            if (!response.ok) {
+                throw new Error("Unable to load patient records");
+            }
+
+            const patients = await response.json();
+
+            const today = new Date().toLocaleDateString("en-CA");
+
+            const todayCount = patients.filter(patient =>
+                patient.admissionDate === today
+            ).length;
+
+            const doctors = new Set(
+                patients.map(patient => patient.assignedDoctor)
+                    .filter(Boolean)
+            );
+
+            const ailments = new Set(
+                patients.map(patient => patient.ailment)
+                    .filter(Boolean)
+            );
+
+            document.getElementById("totalPatients").textContent =
+                patients.length;
+
+            document.getElementById("todayAdmissions").textContent =
+                todayCount;
+
+            document.getElementById("totalDoctors").textContent =
+                doctors.size;
+
+            document.getElementById("totalAilments").textContent =
+                ailments.size;
+
+        } catch (error) {
+            console.error("Dashboard error:", error);
+            document.getElementById("totalPatients").textContent = "—";
+            document.getElementById("todayAdmissions").textContent = "—";
+            document.getElementById("totalDoctors").textContent = "—";
+            document.getElementById("totalAilments").textContent = "—";
+        }
+    }
+
+    loadDashboard();
+</script>
+
+</body>
+</html>
